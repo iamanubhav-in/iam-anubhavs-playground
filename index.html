@@ -1,107 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090611">
-  <meta name="description" content="I AM ANUBHAV'S PLAYGROUND — fun calculators, games and little experiments.">
-  <title>I AM ANUBHAV'S PLAYGROUND</title>
-  <style>
-    :root{--bg:#090611;--panel:#151022;--line:#332448;--pink:#ff4fb8;--violet:#a78bfa;--cyan:#5ee7ff;--muted:#b8abc9;--white:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#2a1244 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#30102f 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    button,input,select{font:inherit}.wrap{max-width:1050px;margin:auto;padding:22px 17px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{font-weight:900;letter-spacing:.035em;font-size:clamp(17px,4vw,26px)}.brand span{color:var(--pink);text-shadow:0 0 18px #ff4fb877}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:11px;white-space:nowrap}
-    .hero{text-align:center;margin:28px auto 32px}.eyebrow{color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.05;margin:10px 0;background:linear-gradient(90deg,#fff,#ff82d0,#a78bfa);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:570px;margin:0 auto}.section-title{font-size:19px;margin:27px 0 14px}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}.app{cursor:pointer;text-align:left;border:1px solid var(--line);background:linear-gradient(145deg,#1b1429,#100c1b);border-radius:18px;padding:17px;color:white;min-height:128px;transition:.2s}.app:hover,.app:focus-visible{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 8px 30px #ff4fb822;outline:none}.ico{font-size:31px;display:block;margin-bottom:10px}.app b{display:block}.app small{color:var(--muted)}
-    .card{background:#130e20ed;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 50px #0005}.hidden{display:none!important}.back{border:0;background:none;color:var(--cyan);padding:0;margin:0 0 16px;cursor:pointer}.calc-head{text-align:center}.calc-head .heart{font-size:40px}.calc-head h2{margin:4px 0;font-size:27px}.calc-head p{color:var(--muted);margin:0 0 20px}
-    .tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 13px;scrollbar-width:thin}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#171125;color:var(--muted);cursor:pointer}.tab.active{background:#432044;border-color:var(--pink);color:white}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:#e5d9f2}input,select{width:100%;background:#0c0914;border:1px solid #423050;border-radius:11px;padding:12px;color:white;outline:none}input:focus,select:focus{border-color:var(--pink)}.btn{border:0;border-radius:12px;background:linear-gradient(90deg,#f43fa9,#8655ee);color:white;font-weight:800;padding:13px 18px;cursor:pointer}.btn.secondary{background:#261a37;border:1px solid var(--line)}.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.fine{font-size:11px;color:#a99bb8}.consent{display:flex;align-items:flex-start;gap:8px;margin-top:15px;color:#bfb3ce;font-size:11px}.consent input{width:14px;height:14px;margin:1px 0 0;accent-color:var(--pink);flex:none}
-    .result{margin-top:20px;border:1px solid #65305d;border-radius:17px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 0%,#4b1b4c,#1a1027 65%)}.score{font-size:clamp(48px,10vw,65px);font-weight:950;color:#ff8dcc;text-shadow:0 0 22px #ff4fb866;line-height:1.1}.verdict{font-size:20px;font-weight:800;margin:8px 0}.result p{color:#d5c7e2;margin:4px 0 12px}.sharebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.sharebox .btn{font-size:13px;padding:10px 12px}.footer{margin-top:35px;text-align:center;color:#8e819e;font-size:11px}.notice{padding:10px 12px;border:1px solid #493457;background:#1a1226;border-radius:12px;color:#cdbfda;font-size:12px;margin-top:13px}
-    @media(max-width:600px){.wrap{padding:16px 12px 42px}.card{padding:15px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:17px}.pill{font-size:9px;padding:6px 8px}}
-  </style>
-</head>
-<body>
-<main class="wrap">
-  <header class="top"><div class="brand">I AM <span>ANUBHAV'S</span> PLAYGROUND</div><div class="pill">FUN • TESTS • PRANKS</div></header>
-  <section id="home">
-    <div class="hero"><div class="eyebrow">Welcome to your playground</div><h1>Play. Laugh. Share. ✨</h1><p>Little experiments, big reactions. Pick an experience and challenge your friends.</p></div>
-    <h3 class="section-title">🎮 Choose your playground</h3>
-    <div class="apps">
-      <button class="app" data-open="love"><span class="ico">❤️</span><b>Love Calculator</b><small>7 fun modes</small></button>
-      <button class="app" data-coming="Crush Test"><span class="ico">💘</span><b>Crush Test</b><small>Coming soon</small></button>
-      <button class="app" data-coming="Truth or Dare"><span class="ico">😂</span><b>Truth or Dare</b><small>Coming soon</small></button>
-      <button class="app" data-coming="Mind Reader"><span class="ico">🧠</span><b>Mind Reader</b><small>Coming soon</small></button>
-      <button class="app" data-coming="Future Predictor"><span class="ico">🔮</span><b>Future Predictor</b><small>Coming soon</small></button>
-      <button class="app" data-coming="Friendship Test"><span class="ico">🤝</span><b>Friendship Test</b><small>Coming soon</small></button>
-    </div>
-  </section>
-  <section id="love" class="hidden">
-    <button class="back" data-home>← Back to Playground</button>
-    <div class="card">
-      <div class="calc-head"><div class="heart">💞</div><h2>Love Calculator</h2><p>Choose your test and see what our fun algorithm says.</p></div>
-      <div class="tabs" id="tabs" aria-label="Calculator modes"></div>
-      <div id="formarea"></div><div id="result" class="result hidden" aria-live="polite"></div>
-    </div>
-  </section>
-  <div class="footer">Made for fun by Anubhav • Scores are playful, not scientific predictions.</div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>I AM ANUBHAV'S PLAYGROUND</title>
+<style>
+:root{--bg:#090611;--panel:#151022;--panel2:#1d1530;--line:#332448;--pink:#ff4fb8;--violet:#a78bfa;--cyan:#5ee7ff;--muted:#b8abc9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#2a1244 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#30102f 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1040px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{font-weight:900;letter-spacing:.04em;font-size:clamp(19px,4vw,28px)}.brand span{color:var(--pink);text-shadow:0 0 18px #ff4fb877}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{text-align:center;margin:28px auto 30px}.eyebrow{color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.05;margin:10px 0;background:linear-gradient(90deg,#fff,#ff82d0,#a78bfa);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:560px;margin:0 auto}
+.section-title{font-size:19px;margin:28px 0 14px}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}.app{cursor:pointer;text-align:left;border:1px solid var(--line);background:linear-gradient(145deg,#1b1429,#100c1b);border-radius:18px;padding:17px;color:white;min-height:128px;transition:.2s}.app:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 8px 30px #ff4fb822}.ico{font-size:31px;display:block;margin-bottom:10px}.app b{display:block}.app small{color:var(--muted)}
+.card{background:#130e20ed;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 50px #0005}.hidden{display:none!important}.back{border:0;background:none;color:var(--cyan);padding:0;margin-bottom:16px;cursor:pointer;font-size:14px}.calc-head{text-align:center}.calc-head .heart{font-size:40px}.calc-head h2{margin:4px 0;font-size:27px}.calc-head p{color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 13px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#171125;color:var(--muted);cursor:pointer}.tab.active{background:#432044;border-color:var(--pink);color:white}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:#e5d9f2}input,select{width:100%;background:#0c0914;border:1px solid #423050;border-radius:11px;padding:12px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--pink)}.btn{border:0;border-radius:12px;background:linear-gradient(90deg,#f43fa9,#8655ee);color:white;font-weight:800;padding:13px 18px;cursor:pointer}.btn.secondary{background:#261a37;border:1px solid var(--line)}.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.fine{font-size:11px;color:#a99bb8}.result{margin-top:20px;border:1px solid #65305d;border-radius:17px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 0%,#4b1b4c,#1a1027 65%)}.score{font-size:54px;font-weight:950;color:#ff8dcc;text-shadow:0 0 22px #ff4fb866;line-height:1.1}.verdict{font-size:20px;font-weight:800;margin:8px 0}.result p{color:#d5c7e2;margin:4px 0 12px}.sharebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.sharebox .btn{font-size:13px;padding:10px 12px}.footer{margin-top:35px;text-align:center;color:#8e819e;font-size:11px}
+@media(max-width:600px){.wrap{padding:17px 13px 45px}.card{padding:16px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:18px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">I AM <span>ANUBHAV'S</span> PLAYGROUND</div><div class="pill">FUN • TESTS • PRANKS</div></header>
+<section id="home">
+<div class="hero"><div class="eyebrow">Welcome to your playground</div><h1>Play. Laugh. Share. ✨</h1><p>Little experiments, big reactions. Pick an experience and challenge your friends.</p></div>
+<h3 class="section-title">🎮 Choose your playground</h3>
+<div class="apps">
+<button class="app" data-open="love"><span class="ico">❤️</span><b>Love Calculator</b><small>7 fun modes</small></button>
+<button class="app" data-coming="Crush Test"><span class="ico">💘</span><b>Crush Test</b><small>Coming soon</small></button>
+<button class="app" data-coming="Truth or Dare"><span class="ico">😂</span><b>Truth or Dare</b><small>Coming soon</small></button>
+<button class="app" data-coming="Mind Reader"><span class="ico">🧠</span><b>Mind Reader</b><small>Coming soon</small></button>
+<button class="app" data-coming="Future Predictor"><span class="ico">🔮</span><b>Future Predictor</b><small>Coming soon</small></button>
+<button class="app" data-coming="Friendship Test"><span class="ico">🤝</span><b>Friendship Test</b><small>Coming soon</small></button>
+</div></section>
+<section id="love" class="hidden">
+<button class="back" data-home>← Back to Playground</button>
+<div class="card">
+<div class="calc-head"><div class="heart">💞</div><h2>Love Calculator</h2><p>Choose your test and see what the universe (and our fun algorithm) says.</p></div>
+<div class="tabs" id="tabs"></div><div id="formarea"></div><div id="result" class="result hidden"></div>
+</div></section>
+<div class="footer">Made for fun by Anubhav • Scores are playful, not scientific predictions.</div>
 </main>
 <script>
-"use strict";
-const modes=[["name","Name Match","💗"],["dob","DOB Match","🎂"],["questions","Question Match","📝"],["language","Love Language","💌"],["friendship","Friendship","🤝"],["marriage","Marriage Match","💍"],["crush","Crush Detector","😍"]];
-let mode="name",lastResult=null;
-const tabs=document.getElementById("tabs"),area=document.getElementById("formarea"),resultBox=document.getElementById("result");
-function field(label,id,placeholder,type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${type==="date"?'max="2027-01-01"':''}></div>`}
-function renderTabs(){tabs.innerHTML=modes.map(([id,n,ic])=>`<button class="tab ${mode===id?"active":""}" data-mode="${id}" type="button">${ic} ${n}</button>`).join("");tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;renderTabs();renderForm();resultBox.classList.add("hidden")})}
+const modes=[
+ ["name","Name Match","💗"],["dob","DOB Match","🎂"],["questions","Question Match","📝"],["language","Love Language","💌"],["friendship","Friendship","🤝"],["marriage","Marriage Match","💍"],["crush","Crush Detector","😍"]
+];
+let mode="name", lastResult=null;
+const tabs=document.getElementById("tabs"), area=document.getElementById("formarea"), resultBox=document.getElementById("result");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function input(label,id,placeholder,type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${type==="date"?'max="2027-01-01"':''}></div>`}
+function renderTabs(){tabs.innerHTML=modes.map(([id,n,ic])=>`<button class="tab ${mode===id?'active':''}" data-mode="${id}">${ic} ${n}</button>`).join("");tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;renderTabs();renderForm();resultBox.classList.add("hidden")})}
 function renderForm(){
  let body="";
- if(mode==="dob"){
-   body=`<div class="formgrid">${field("Your name","n1","Enter your name")}${field("Their name","n2","Enter their name")}${field("Your date of birth","d1","","date")}${field("Their date of birth","d2","","date")}</div>`;
- }else if(["name","friendship","marriage","crush"].includes(mode)){
-   body=`<div class="formgrid">${field("Your name","n1","Enter your name")}${field(mode==="crush"?"Crush's name":"Their name","n2","Enter their name")}</div>`;
+ if(["name","dob","friendship","marriage","crush"].includes(mode)){
+  body=`<div class="formgrid">${input("Your name","n1","Enter your name")}${input(mode==="crush"?"Crush's name":"Their name","n2","Enter their name")}${mode==="dob"?input("Your date of birth","d1","", "date")+input("Their date of birth","d2","","date"):""}</div>`;
  }else if(mode==="questions"){
-   body=`<div class="formgrid">${field("Your name","n1","Your name")}${field("Their name","n2","Their name")}
-   <div class="field"><label for="q1">Ideal weekend?</label><select id="q1"><option value="a">Quiet time together</option><option value="b">Going out and exploring</option><option value="c">Doing our own things</option></select></div>
-   <div class="field"><label for="q2">How do you handle disagreements?</label><select id="q2"><option value="a">Talk calmly</option><option value="b">Need some time first</option><option value="c">Avoid the topic</option></select></div>
-   <div class="field"><label for="q3">What matters most?</label><select id="q3"><option value="a">Trust</option><option value="b">Communication</option><option value="c">Shared interests</option></select></div></div>`;
+  body=`<div class="formgrid">${input("Your name","n1","Your name")}${input("Their name","n2","Their name")}
+  <div class="field"><label>Ideal weekend?</label><select id="q1"><option value="a">Quiet time together</option><option value="b">Going out and exploring</option><option value="c">Doing our own things</option></select></div>
+  <div class="field"><label>How do you handle disagreements?</label><select id="q2"><option value="a">Talk calmly</option><option value="b">Need some time first</option><option value="c">Avoid the topic</option></select></div>
+  <div class="field"><label>What matters most?</label><select id="q3"><option value="a">Trust</option><option value="b">Communication</option><option value="c">Shared interests</option></select></div></div>`;
  }else{
-   body=`<div class="formgrid">${field("Your name","n1","Your name")}${field("Their name","n2","Their name")}
-   <div class="field"><label for="l1">Your love language</label><select id="l1"><option>Quality time</option><option>Words of affirmation</option><option>Acts of service</option><option>Gifts</option><option>Physical touch</option></select></div>
-   <div class="field"><label for="l2">Their love language</label><select id="l2"><option>Quality time</option><option>Words of affirmation</option><option>Acts of service</option><option>Gifts</option><option>Physical touch</option></select></div></div>`;
+  body=`<div class="formgrid">${input("Your name","n1","Your name")}${input("Their name","n2","Their name")}
+  <div class="field"><label>Your love language</label><select id="l1"><option>Quality time</option><option>Words of affirmation</option><option>Acts of service</option><option>Gifts</option><option>Physical touch</option></select></div>
+  <div class="field"><label>Their love language</label><select id="l2"><option>Quality time</option><option>Words of affirmation</option><option>Acts of service</option><option>Gifts</option><option>Physical touch</option></select></div></div>`;
  }
- area.innerHTML=body+`<label class="consent"><input id="saveConsent" type="checkbox"><span>Optional: I agree to save the names and result for the site owner's private analytics. The test works if unchecked.</span></label><div class="btnrow"><button class="btn" id="calc" type="button">Calculate ❤️</button></div><p class="fine">For entertainment only. This score does not measure real love or predict a relationship.</p>`;
+ area.innerHTML=body+`<div class="btnrow"><button class="btn" id="calc">Calculate ❤️</button></div><p class="fine">For entertainment only. This score does not measure real love or predict a relationship.</p>`;
  document.getElementById("calc").onclick=calculate;
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function calculate(){
- const a=document.getElementById("n1").value.trim(),b=document.getElementById("n2").value.trim();
+ const a=(document.getElementById("n1")?.value||"").trim(),b=(document.getElementById("n2")?.value||"").trim();
  if(!a||!b){alert("Please enter both names.");return}
  let extra="";
  if(mode==="dob"){const d1=document.getElementById("d1").value,d2=document.getElementById("d2").value;if(!d1||!d2){alert("Please enter both dates of birth.");return}extra=d1+d2}
  if(mode==="questions")extra=["q1","q2","q3"].map(x=>document.getElementById(x).value).join("");
- if(mode==="language")extra=document.getElementById("l1").value+"|"+document.getElementById("l2").value;
+ if(mode==="language")extra=document.getElementById("l1").value+document.getElementById("l2").value;
  const score=35+(hash((a.toLowerCase()+"|"+b.toLowerCase()+"|"+mode+"|"+extra).split("").sort().join(""))%66);
  const verdict=score>88?"Cosmic-level chemistry! ✨":score>72?"A pretty sweet connection! 💕":score>55?"Potential hai, effort bhi chahiye! 😄":"Plot twist: friendship arc? 😂";
  lastResult={a,b,score,mode,verdict};
  resultBox.classList.remove("hidden");
- resultBox.innerHTML=`<div class="fine">${safe(a)} + ${safe(b)}</div><div class="score">${score}%</div><div class="verdict">${verdict}</div><p>Just a playful result — real compatibility takes communication, respect and time.</p><div class="sharebox"><button class="btn" id="wa" type="button">WhatsApp</button><button class="btn secondary" id="copy" type="button">Copy greeting</button><button class="btn secondary" id="download" type="button">Download image</button><button class="btn secondary" id="native" type="button">More sharing options</button></div>`;
- const greeting=`Hey! 😍 I tried the fun Love Calculator on I AM ANUBHAV'S PLAYGROUND and got ${score}%! 😂❤️ Now it's your turn — check yours here: ${location.href}`;
- document.getElementById("wa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(greeting),"_blank","noopener");
- document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(greeting);alert("Greeting copied!");}catch{prompt("Copy this message:",greeting)}};
- document.getElementById("native").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"My fun compatibility result",text:greeting,url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(greeting);alert("Sharing isn't supported here. Greeting copied.");}catch{prompt("Copy this message:",greeting)}}};
+ resultBox.innerHTML=`<div class="fine">${esc(a)} + ${esc(b)}</div><div class="score">${score}%</div><div class="verdict">${verdict}</div><p>Just a playful result — real compatibility takes communication, respect and time.</p><div class="sharebox"><button class="btn" id="wa">WhatsApp</button><button class="btn secondary" id="copy">Copy link & greeting</button><button class="btn secondary" id="download">Download result card</button><button class="btn secondary" id="native">More sharing options</button></div>`;
+ const greeting=`Hey! 😍 I tried the Love Calculator on I AM ANUBHAV'S PLAYGROUND and got ${score}% with ${b}! 😂❤️ Your turn — try yours: ${location.href}`;
+ document.getElementById("wa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(greeting)," _blank");
+ document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(greeting);alert("Greeting copied!");};
+ document.getElementById("native").onclick=async()=>{if(navigator.share)await navigator.share({title:"My fun compatibility result",text:greeting,url:location.href});else alert("Use Copy link & greeting.");};
  document.getElementById("download").onclick=()=>downloadCard(a,b,score,verdict);
- // The consent checkbox is a UI placeholder until a real backend is connected.
- // No names, DOB, results, or visitor identifiers are transmitted or stored by this GitHub Pages build.
+ // Names and DOB are used only in this browser to calculate and display the result. Nothing is saved or sent to a server.
 }
-function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function downloadCard(a,b,score,verdict){
  const c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");
  const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#170d29");g.addColorStop(1,"#4a1749");x.fillStyle=g;x.fillRect(0,0,1080,1080);
  x.textAlign="center";x.fillStyle="#ff8dcc";x.font="bold 58px system-ui";x.fillText("LOVE CALCULATOR ❤️",540,190);
- x.fillStyle="#fff";x.font="42px system-ui";x.fillText((a+" + "+b).slice(0,34),540,350);
+ x.fillStyle="#fff";x.font="42px system-ui";x.fillText(a+"  +  "+b,540,350);
  x.fillStyle="#ff8dcc";x.font="bold 190px system-ui";x.fillText(score+"%",540,590);
- x.fillStyle="#fff";x.font="bold 37px system-ui";x.fillText(verdict,540,710);
+ x.fillStyle="#fff";x.font="bold 40px system-ui";x.fillText(verdict,540,710);
  x.fillStyle="#d8b4fe";x.font="28px system-ui";x.fillText("Try yours • I AM ANUBHAV'S PLAYGROUND",540,890);
  const link=document.createElement("a");link.download="playground-love-result.png";link.href=c.toDataURL("image/png");link.click();
 }
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{document.getElementById("home").classList.add("hidden");document.getElementById("love").classList.remove("hidden");renderTabs();renderForm();window.scrollTo(0,0)});
-document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{document.getElementById("love").classList.add("hidden");document.getElementById("home").classList.remove("hidden");window.scrollTo(0,0)});
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{document.getElementById("home").classList.add("hidden");document.getElementById("love").classList.remove("hidden");renderTabs();renderForm()});
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{document.getElementById("love").classList.add("hidden");document.getElementById("home").classList.remove("hidden")});
 document.querySelectorAll("[data-coming]").forEach(b=>b.onclick=()=>alert(b.dataset.coming+" is coming soon!"));
-</script>
-</body></html>
+</script></body></html>

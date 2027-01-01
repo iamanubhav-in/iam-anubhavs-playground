@@ -1,28 +1,38 @@
-# I AM ANUBHAV'S PLAYGROUND
+# I AM ANUBHAV'S PLAYGROUND — starter prototype
 
-A static, mobile-friendly entertainment website designed for free hosting with **GitHub Pages**.
+## What is included
+- Dark + neon responsive dashboard
+- Love Calculator UI with 7 modes:
+  - Name Match
+  - DOB Match
+  - Question Match
+  - Love Language
+  - Friendship
+  - Marriage Match
+  - Crush Detector
+- Fun score and verdict
+- WhatsApp greeting, copy greeting/link, native share and downloadable result card
+- No consent checkbox; names/DOB are used locally for the result only
 
-## Included
-- Dark + neon dashboard
-- Love Calculator with seven modes
-- WhatsApp greeting, copy greeting, native share and downloadable result image
-- Optional consent checkbox UI
-- No build step and no npm dependencies
+## Run locally
+Open `index.html` in a modern browser. For best clipboard/share behaviour, serve it over localhost:
+- Python: `python -m http.server 8000`
+- Visit `http://localhost:8000`
 
-## Publish free with GitHub Pages
-1. Sign in to GitHub and create a **public repository** named `iam-anubhavs-playground` (or any name you prefer).
-2. Upload all files from this folder to the repository's root. Keep `index.html` at the root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then Save.
-6. Wait for GitHub Pages to finish publishing. GitHub will show the live URL in the Pages section.
+## Important current limitation
+This is a front-end prototype. It does NOT yet send visitor records to a backend, provide real visitor counts, or implement a secure admin login. Names and DOB are not sent to a server or stored by this prototype. They are used in the browser to calculate and display the result only. Removing the checkbox does not add database storage or admin visibility.
 
-If the repository is named `<username>.github.io`, the site URL will be `https://<username>.github.io/`. Otherwise it will usually be `https://<username>.github.io/iam-anubhavs-playground/`.
+## Backend setup next
+1. Create a Supabase project.
+2. Run `supabase-schema.sql` in the Supabase SQL Editor.
+3. Add a server-side/Edge Function for consented result submissions and admin-only analytics.
+4. Configure Supabase Auth for the admin account and enforce admin authorization server-side.
+5. Add the Supabase project URL and anon key to the app. Never expose the service-role key in frontend code.
+6. Deploy the static site to Vercel or another static host.
 
-## Important: what this version does and does not do
-This is a **front-end MVP**. The calculators, UI, and sharing buttons work in the browser. GitHub Pages is static hosting, so this build does **not** provide a secure database, real visitor analytics, or a private admin dashboard. The consent checkbox is currently a placeholder and does not save or transmit data.
-
-To add real tracking and admin features later, connect a backend such as Supabase. Use server-side authorization and Row Level Security for admin records. Never place a Supabase service-role key or admin password in `index.html` or any public GitHub repository.
-
-## Privacy
-The current GitHub Pages build does not send entered names or dates of birth to a server. The calculator runs locally in the visitor's browser. Scores are for entertainment, not scientific predictions.
+## Privacy and security
+- Anonymous event analytics should avoid names, DOB, message contents and precise location.
+- If identified result storage is added later, clearly tell visitors what is collected and why before collecting it.
+- DOB is not included in the identified-results table; if DOB-based analytics is later needed, store a derived non-reversible compatibility bucket instead of raw DOB.
+- Admin access must be enforced by Supabase RLS/Edge Functions, not by hiding an `/admin` URL or checking a password in JavaScript.
+- Add a privacy notice and a deletion route before collecting identified records.
