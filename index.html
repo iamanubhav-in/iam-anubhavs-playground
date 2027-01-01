@@ -43,7 +43,7 @@ const SUPABASE_URL = "https://dphkkvmrrnoqbaoukzof.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VwGMBQm5BaGDJevH15xVgg_9yNUfbdI";
 let adminAccessToken = null;
 async function saveCalculation(record){
- const response = await fetch(`${SUPABASE_URL}/rest/v1/love_calculations`, {method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":`Bearer ${SUPABASE_KEY}`,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(record)});
+ const response = await fetch(`${SUPABASE_URL}/rest/v1/love_calculations`, {method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(record)});
  if(!response.ok){const detail=await response.text();throw new Error(`Save failed (${response.status}): ${detail}`)}
 }
 const modes=[
@@ -92,7 +92,7 @@ function calculate(){
  // Save each generated result to Supabase. DOB columns stay null for modes that do not ask for DOB.
  saveCalculation({mode,person1_name:a,person2_name:b,person1_dob:dob1,person2_dob:dob2,score,result_label:verdict})
    .then(()=>{const note=document.createElement("p");note.className="fine";note.textContent="Result saved.";resultBox.appendChild(note)})
-   .catch(err=>{console.error(err);const note=document.createElement("p");note.className="fine";note.textContent="Could not save this result. Please try again later.";resultBox.appendChild(note)});
+   .catch(err=>{console.error(err);const note=document.createElement("p");note.className="fine";note.textContent="Could not save this result ("+(err.message||"unknown error")+").";resultBox.appendChild(note)});
 }
 function downloadCard(a,b,score,verdict){
  const c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");

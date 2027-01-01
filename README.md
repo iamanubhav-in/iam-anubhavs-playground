@@ -18,3 +18,7 @@
 - The website displays a notice that names and DOB for DOB Match are saved.
 - This is a static GitHub Pages app. The public insert endpoint is protected by RLS, but public visitors can still submit fabricated rows or spam requests. Before scaling up, add an Edge Function with rate limiting / bot protection and server-side validation.
 - The Admin link is not the security boundary. Supabase Auth + RLS is. Do not add a service-role key to the website.
+
+
+## Cloud connection fix
+The REST insert request sends the Supabase publishable key in the `apikey` header only. It does not send the publishable key as a Bearer user access token.
