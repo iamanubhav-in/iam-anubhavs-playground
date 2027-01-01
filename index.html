@@ -13,6 +13,17 @@
 .card{background:#130e20ed;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 50px #0005}.hidden{display:none!important}.back{border:0;background:none;color:var(--cyan);padding:0;margin-bottom:16px;cursor:pointer;font-size:14px}.calc-head{text-align:center}.calc-head .heart{font-size:40px}.calc-head h2{margin:4px 0;font-size:27px}.calc-head p{color:var(--muted);margin:0 0 20px}
 .tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 13px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#171125;color:var(--muted);cursor:pointer}.tab.active{background:#432044;border-color:var(--pink);color:white}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:#e5d9f2}input,select{width:100%;background:#0c0914;border:1px solid #423050;border-radius:11px;padding:12px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--pink)}.btn{border:0;border-radius:12px;background:linear-gradient(90deg,#f43fa9,#8655ee);color:white;font-weight:800;padding:13px 18px;cursor:pointer}.btn.secondary{background:#261a37;border:1px solid var(--line)}.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.fine{font-size:11px;color:#a99bb8}.result{margin-top:20px;border:1px solid #65305d;border-radius:17px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 0%,#4b1b4c,#1a1027 65%)}.score{font-size:54px;font-weight:950;color:#ff8dcc;text-shadow:0 0 22px #ff4fb866;line-height:1.1}.verdict{font-size:20px;font-weight:800;margin:8px 0}.result p{color:#d5c7e2;margin:4px 0 12px}.sharebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.sharebox .btn{font-size:13px;padding:10px 12px}.footer{margin-top:35px;text-align:center;color:#8e819e;font-size:11px}.notice{margin:14px auto 0;max-width:680px;padding:10px 13px;border:1px solid #49304f;border-radius:12px;background:#170f22;color:#cbbbd8;font-size:12px}.admin-link{background:none;border:0;color:#9c8caf;text-decoration:underline;cursor:pointer;font:inherit;font-size:11px}.admin-table-wrap{overflow:auto;margin-top:14px}.admin-table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #332448;text-align:left}.admin-table th{color:#ff8dcc}.admin-status{color:#b8abc9;font-size:12px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat-card{background:#1b1429;border:1px solid #332448;border-radius:14px;padding:13px}
+.stat-card strong{display:block;font-size:25px;color:#ff8dcc;line-height:1.25}
+.stat-card span{font-size:11px;color:#b8abc9}
+.admin-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin:15px 0}
+.admin-tools input,.admin-tools select{min-width:0}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.admin-pagination button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:700px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tools{grid-template-columns:1fr}.admin-table{min-width:760px}}
+
 @media(max-width:600px){.wrap{padding:17px 13px 45px}.card{padding:16px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:18px}}
 </style></head>
 <body><main class="wrap">
@@ -35,7 +46,23 @@
 <div class="tabs" id="tabs"></div><div id="formarea"></div><div id="result" class="result hidden"></div>
 </div></section>
 <div class="footer">Made for fun by Anubhav • Scores are playful, not scientific predictions.<br><button class="admin-link" id="adminOpen">Admin</button></div>
-<section id="admin" class="hidden"><button class="back" id="adminHome">← Back to Playground</button><div class="card"><div class="calc-head"><h2>Private Admin</h2><p>Sign in to view saved calculations.</p></div><div id="adminLogin"><div class="formgrid"><div class="field"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div></div><div class="btnrow"><button class="btn" id="adminSignIn">Sign in</button></div></div><div id="adminData" class="hidden"><div class="btnrow"><button class="btn secondary" id="adminRefresh">Refresh records</button><button class="btn secondary" id="adminSignOut">Sign out</button></div><p id="adminStatus" class="admin-status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Mode</th><th>Person 1</th><th>Person 2</th><th>DOB 1</th><th>DOB 2</th><th>Score</th><th>Result</th></tr></thead><tbody id="adminRows"></tbody></table></div></div></div></section>
+<section id="admin" class="hidden"><button class="back" id="adminHome">← Back to Playground</button><div class="card"><div class="calc-head"><h2>Private Admin</h2><p>Sign in to view saved calculations.</p></div><div id="adminLogin"><div class="formgrid"><div class="field"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div></div><div class="btnrow"><button class="btn" id="adminSignIn">Sign in</button></div></div><div id="adminData" class="hidden">
+<div class="admin-actions"><button class="btn secondary" id="adminRefresh">Refresh records</button><button class="btn secondary" id="adminExport">Export CSV</button><button class="btn secondary" id="adminSignOut">Sign out</button></div>
+<div class="admin-stats">
+<div class="stat-card"><strong id="statTotal">0</strong><span>Loaded calculations</span></div>
+<div class="stat-card"><strong id="statToday">0</strong><span>Today</span></div>
+<div class="stat-card"><strong id="statAverage">—</strong><span>Average score</span></div>
+<div class="stat-card"><strong id="statNames">0</strong><span>Unique names</span></div>
+</div>
+<div class="admin-tools">
+<input id="adminSearch" type="search" placeholder="Search names or result...">
+<select id="adminMode"><option value="">All modes</option><option value="name">Name Match</option><option value="dob">DOB Match</option><option value="questions">Question Match</option><option value="language">Love Language</option><option value="friendship">Friendship</option><option value="marriage">Marriage Match</option><option value="crush">Crush Detector</option></select>
+<input id="adminDate" type="date" aria-label="Filter by date">
+</div>
+<p id="adminStatus" class="admin-status"></p>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Mode</th><th>Person 1</th><th>Person 2</th><th>DOB 1</th><th>DOB 2</th><th>Score</th><th>Result</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+<div class="admin-pagination"><span id="adminPageInfo" class="admin-status"></span><div class="admin-actions"><button class="btn secondary" id="adminPrev">Previous</button><button class="btn secondary" id="adminNext">Next</button></div></div>
+</div></div></section>
 </main>
 <script>
 // Supabase public project settings. The publishable key is intended for browser use; RLS protects the table.
@@ -114,9 +141,56 @@ document.getElementById("adminSignIn").onclick=async()=>{
  try{const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password})});const d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||"Login failed");adminAccessToken=d.access_token;document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminData").classList.remove("hidden");await loadAdminRows()}
  catch(e){alert("Admin login failed: "+e.message)}finally{btn.disabled=false;btn.textContent="Sign in"}
 };
-async function loadAdminRows(){const status=document.getElementById("adminStatus"),tbody=document.getElementById("adminRows");status.textContent="Loading...";tbody.innerHTML="";try{const r=await fetch(`${SUPABASE_URL}/rest/v1/love_calculations?select=created_at,mode,person1_name,person2_name,person1_dob,person2_dob,score,result_label&order=created_at.desc&limit=500`,{headers:{"apikey":SUPABASE_KEY,"Authorization":`Bearer ${adminAccessToken}`}});const d=await r.json();if(!r.ok)throw new Error(d.message||"Could not load records");tbody.innerHTML=d.map(x=>`<tr><td>${esc(x.created_at?new Date(x.created_at).toLocaleString():"")}</td><td>${esc(x.mode||"")}</td><td>${esc(x.person1_name||"")}</td><td>${esc(x.person2_name||"")}</td><td>${esc(x.person1_dob||"")}</td><td>${esc(x.person2_dob||"")}</td><td>${esc(x.score??"")}%</td><td>${esc(x.result_label||"")}</td></tr>`).join("");status.textContent=`Showing ${d.length} latest records.`}
- catch(e){status.textContent="Unable to load records: "+e.message+". Check the admin SELECT policy in Supabase."}}
+let adminAllRows=[], adminPage=1;
+const ADMIN_PAGE_SIZE=25;
+function filteredAdminRows(){
+ const q=(document.getElementById("adminSearch").value||"").trim().toLowerCase();
+ const m=document.getElementById("adminMode").value;
+ const day=document.getElementById("adminDate").value;
+ return adminAllRows.filter(x=>{
+  const hay=[x.person1_name,x.person2_name,x.result_label,x.mode].join(" ").toLowerCase();
+  const date=x.created_at?new Date(x.created_at):null;
+  const dateKey=date&&!isNaN(date)?[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-"):"";
+  return (!q||hay.includes(q))&&(!m||x.mode===m)&&(!day||dateKey===day);
+ });
+}
+function renderAdminRows(){
+ const rows=filteredAdminRows(), start=(adminPage-1)*ADMIN_PAGE_SIZE, pageRows=rows.slice(start,start+ADMIN_PAGE_SIZE);
+ const tbody=document.getElementById("adminRows");
+ tbody.innerHTML=pageRows.map(x=>`<tr><td>${esc(x.created_at?new Date(x.created_at).toLocaleString():"")}</td><td>${esc(x.mode||"")}</td><td>${esc(x.person1_name||"")}</td><td>${esc(x.person2_name||"")}</td><td>${esc(x.person1_dob||"")}</td><td>${esc(x.person2_dob||"")}</td><td>${esc(x.score??"")}%</td><td>${esc(x.result_label||"")}</td></tr>`).join("")||'<tr><td colspan="8">No matching records.</td></tr>';
+ document.getElementById("adminPageInfo").textContent=`Page ${rows.length?adminPage:0} of ${Math.max(1,Math.ceil(rows.length/ADMIN_PAGE_SIZE))} · ${rows.length} matching records`;
+ document.getElementById("adminPrev").disabled=adminPage<=1;
+ document.getElementById("adminNext").disabled=start+ADMIN_PAGE_SIZE>=rows.length;
+}
+function renderAdminStats(){
+ const today=new Date();const key=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+ const unique=new Set();let sum=0,count=0,todayCount=0;
+ adminAllRows.forEach(x=>{if(x.person1_name)unique.add(x.person1_name.toLowerCase());if(x.person2_name)unique.add(x.person2_name.toLowerCase());if(Number.isFinite(Number(x.score))&&x.score!==null){sum+=Number(x.score);count++}const d=x.created_at?new Date(x.created_at):null;if(d&&!isNaN(d)&&[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")===key)todayCount++});
+ document.getElementById("statTotal").textContent=adminAllRows.length;
+ document.getElementById("statToday").textContent=todayCount;
+ document.getElementById("statAverage").textContent=count?Math.round(sum/count)+"%":"—";
+ document.getElementById("statNames").textContent=unique.size;
+}
+async function loadAdminRows(){
+ const status=document.getElementById("adminStatus"),tbody=document.getElementById("adminRows");status.textContent="Loading...";tbody.innerHTML="";
+ try{
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/love_calculations?select=created_at,mode,person1_name,person2_name,person1_dob,person2_dob,score,result_label&order=created_at.desc&limit=500`,{headers:{"apikey":SUPABASE_KEY,"Authorization":`Bearer ${adminAccessToken}`}});
+  const d=await r.json();if(!r.ok)throw new Error(d.message||"Could not load records");
+  adminAllRows=Array.isArray(d)?d:[];adminPage=1;renderAdminStats();renderAdminRows();status.textContent=`Loaded ${adminAllRows.length} latest records (maximum 500).`;
+ }catch(e){status.textContent="Unable to load records: "+e.message+". Check the admin SELECT policy in Supabase."}
+}
+function exportAdminCSV(){
+ const rows=filteredAdminRows(),headers=["created_at","mode","person1_name","person2_name","person1_dob","person2_dob","score","result_label"];
+ const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=[headers.join(","),...rows.map(r=>headers.map(k=>cell(r[k])).join(","))].join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="playground-calculations.csv";a.click();URL.revokeObjectURL(url);
+}
 document.getElementById("adminRefresh").onclick=loadAdminRows;
+document.getElementById("adminExport").onclick=exportAdminCSV;
+["adminSearch","adminMode","adminDate"].forEach(id=>document.getElementById(id).addEventListener(id==="adminSearch"?"input":"change",()=>{adminPage=1;renderAdminRows()}));
+document.getElementById("adminPrev").onclick=()=>{if(adminPage>1){adminPage--;renderAdminRows()}};
+document.getElementById("adminNext").onclick=()=>{adminPage++;renderAdminRows()};
 document.getElementById("adminSignOut").onclick=()=>{adminAccessToken=null;document.getElementById("adminData").classList.add("hidden");document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminPassword").value=""};
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{document.getElementById("home").classList.add("hidden");document.getElementById("love").classList.remove("hidden");renderTabs();renderForm()});
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{document.getElementById("love").classList.add("hidden");document.getElementById("home").classList.remove("hidden")});

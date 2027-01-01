@@ -22,3 +22,9 @@
 
 ## Cloud connection fix
 The REST insert request sends the Supabase publishable key in the `apikey` header only. It does not send the publishable key as a Bearer user access token.
+
+
+## Admin dashboard features
+- Statistics are calculated from the latest 500 records fetched by the admin page, not all-time totals if the table exceeds 500 rows.
+- Search, mode/date filters, 25-row pagination, and CSV export of currently filtered records are included.
+- Visitor counts are not included; unique names are not unique visitors.
