@@ -1,38 +1,20 @@
-# I AM ANUBHAV'S PLAYGROUND — starter prototype
+# I AM ANUBHAV'S PLAYGROUND
 
-## What is included
-- Dark + neon responsive dashboard
-- Love Calculator UI with 7 modes:
-  - Name Match
-  - DOB Match
-  - Question Match
-  - Love Language
-  - Friendship
-  - Marriage Match
-  - Crush Detector
-- Fun score and verdict
-- WhatsApp greeting, copy greeting/link, native share and downloadable result card
-- No consent checkbox; names/DOB are used locally for the result only
+## Included
+- Dark neon responsive playground and seven Love Calculator modes.
+- Result share and download features.
+- Supabase insert integration: each generated result is sent to `love_calculations`.
+- Private Admin screen with Supabase email/password login and latest-record viewer.
 
-## Run locally
-Open `index.html` in a modern browser. For best clipboard/share behaviour, serve it over localhost:
-- Python: `python -m http.server 8000`
-- Visit `http://localhost:8000`
+## Supabase setup required
+1. The app contains your Supabase Project URL and publishable key. A publishable key is designed for browser use; never put a secret/service-role key in this file.
+2. In Supabase SQL Editor, open `supabase-policies.sql` and replace `admin@example.com` with the exact email address you will use for admin login. Run the SQL.
+3. In Supabase Dashboard → Authentication → Users, create/invite your admin user using that same email. Do not enable public sign-ups for this project.
+4. Confirm the `public.love_calculations` table has these columns: `id uuid`, `created_at timestamptz`, `mode text`, `person1_name text`, `person2_name text`, `person1_dob date`, `person2_dob date`, `score int2`, `result_label text`.
+5. RLS must remain enabled. The SQL allows anonymous INSERT only; admin SELECT is restricted to the configured authenticated email.
+6. Upload `index.html` to the root of your GitHub Pages repository. Keep `supabase-policies.sql` private if desired; it contains no secret but includes your admin email after customization.
 
-## Important current limitation
-This is a front-end prototype. It does NOT yet send visitor records to a backend, provide real visitor counts, or implement a secure admin login. Names and DOB are not sent to a server or stored by this prototype. They are used in the browser to calculate and display the result only. Removing the checkbox does not add database storage or admin visibility.
-
-## Backend setup next
-1. Create a Supabase project.
-2. Run `supabase-schema.sql` in the Supabase SQL Editor.
-3. Add a server-side/Edge Function for consented result submissions and admin-only analytics.
-4. Configure Supabase Auth for the admin account and enforce admin authorization server-side.
-5. Add the Supabase project URL and anon key to the app. Never expose the service-role key in frontend code.
-6. Deploy the static site to Vercel or another static host.
-
-## Privacy and security
-- Anonymous event analytics should avoid names, DOB, message contents and precise location.
-- If identified result storage is added later, clearly tell visitors what is collected and why before collecting it.
-- DOB is not included in the identified-results table; if DOB-based analytics is later needed, store a derived non-reversible compatibility bucket instead of raw DOB.
-- Admin access must be enforced by Supabase RLS/Edge Functions, not by hiding an `/admin` URL or checking a password in JavaScript.
-- Add a privacy notice and a deletion route before collecting identified records.
+## Important
+- The website displays a notice that names and DOB for DOB Match are saved.
+- This is a static GitHub Pages app. The public insert endpoint is protected by RLS, but public visitors can still submit fabricated rows or spam requests. Before scaling up, add an Edge Function with rate limiting / bot protection and server-side validation.
+- The Admin link is not the security boundary. Supabase Auth + RLS is. Do not add a service-role key to the website.
